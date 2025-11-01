@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://dk1aoif3xu275"]
+
+[ext_resource type="Script" uid="uid://bmvtrf13agpm6" path="res://Assets/Entities/Objects/bullet_script.gd" id="1_3tnrp"]
+[ext_resource type="Material" uid="uid://bd4cfnfjixoqd" path="res://Materials/placeholder_material_grey.tres" id="1_jv6yl"]
+[ext_resource type="PackedScene" uid="uid://djtskbvw0kyqj" path="res://Assets/Entities/Functional/object_shadow.tscn" id="2_3tnrp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4mw4s"]
+custom_solver_bias = 1.0
+margin = 0.0
+radius = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_3tnrp"]
+material = ExtResource("1_jv6yl")
+radius = 0.1
+height = 0.2
+
+[node name="Bullet" type="RigidBody3D"]
+script = ExtResource("1_3tnrp")
+bullet_shadow = ExtResource("2_3tnrp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_4mw4s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("SphereMesh_3tnrp")

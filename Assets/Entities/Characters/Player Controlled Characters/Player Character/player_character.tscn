@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://dh1qmm84pwcat"]
+
+[ext_resource type="PackedScene" uid="uid://l288ri0d0aye" path="res://Assets/Entities/Characters/Character/character.tscn" id="1_hvfbh"]
+[ext_resource type="Script" uid="uid://ch2jb0se74pvt" path="res://Assets/Entities/Characters/Player Controlled Characters/Player Character/player_character_script.gd" id="2_4aytb"]
+[ext_resource type="Script" uid="uid://cuhhnhbejtktx" path="res://Assets/Entities/Functional/Bullet Spawner/bullet_spawner_script.gd" id="3_ao0b8"]
+[ext_resource type="PackedScene" uid="uid://dk1aoif3xu275" path="res://Assets/Entities/Objects/bullet.tscn" id="4_vmv5j"]
+
+[node name="PlayerCharacter" node_paths=PackedStringArray("bullet_spawner") instance=ExtResource("1_hvfbh")]
+script = ExtResource("2_4aytb")
+bullet_spawner = NodePath("PivotY/PivotX/Camera3D/LookPointer/BulletSpawner")
+
+[node name="BulletSpawner" type="Node3D" parent="PivotY/PivotX/Camera3D/LookPointer" index="0" node_paths=PackedStringArray("pivot_y")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+script = ExtResource("3_ao0b8")
+bullet_scene = ExtResource("4_vmv5j")
+bullet_speed = 50.0
+pivot_y = NodePath("../../../..")
+metadata/_custom_type_script = "uid://cb1dk1dq11j6m"

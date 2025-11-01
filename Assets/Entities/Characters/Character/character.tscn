@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://l288ri0d0aye"]
+
+[ext_resource type="Script" uid="uid://ch2dndtj5feb6" path="res://Assets/Entities/Characters/Character/character_script.gd" id="1_qdm17"]
+[ext_resource type="Script" uid="uid://b07syqbwwp0w5" path="res://Assets/Entities/Functional/Data Recorder/data_recorder_script.gd" id="2_pyr2h"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dkjbp"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_agfs1"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ushfy"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.0
+
+[node name="Character" type="CharacterBody3D" node_paths=PackedStringArray("data_recorder")]
+script = ExtResource("1_qdm17")
+data_recorder = NodePath("DataRecorder")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_dkjbp")
+
+[node name="VisualMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_agfs1")
+
+[node name="PivotY" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="PivotX" type="Node3D" parent="PivotY"]
+
+[node name="Camera3D" type="Camera3D" parent="PivotY/PivotX"]
+
+[node name="LookPointer" type="MeshInstance3D" parent="PivotY/PivotX/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, -1.434)
+mesh = SubResource("CylinderMesh_ushfy")
+
+[node name="DataRecorder" type="Node3D" parent="."]
+script = ExtResource("2_pyr2h")
+metadata/_custom_type_script = "uid://6ijlb8ei0g6t"

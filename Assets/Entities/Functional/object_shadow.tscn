@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://djtskbvw0kyqj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21jfh"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_21jfh"]
+material = SubResource("StandardMaterial3D_21jfh")
+radius = 0.1
+height = 0.2
+
+[node name="BulletShadow" type="MeshInstance3D"]
+mesh = SubResource("SphereMesh_21jfh")

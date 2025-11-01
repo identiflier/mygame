@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://d3e64eo467e6h"]
+
+[ext_resource type="Texture2D" uid="uid://0omvstxl3bbs" path="res://Images/templategrid_albedo.png" id="1_8f11a"]
+
+[resource]
+albedo_color = Color(0.39, 0.39, 0.39, 1)
+albedo_texture = ExtResource("1_8f11a")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
